@@ -21,6 +21,8 @@ The helper combines A and AA tags from WCAG 2.0, 2.1 and 2.2 because later versi
 
 To see a scan focused on one rule, open the [Q4 link test](../tests/demo/04-links.spec.js). It calls `withRules(['link-name'])` on `AxeBuilder`. The helper also supports `include` and `exclude` selectors when you need to scope a scan to part of a page.
 
-In the real-world example, the helper calls `expect.soft(results.violations).toEqual([])`. A failed soft assertion marks the Playwright test as failed and lets the remaining steps run. This is useful if a journey test needs to scan several page states.
+The helper reports one soft assertion failure per failing rule. Each error shows the issue, severity, affected element count, up to three example elements, and a link to guidance. A failed soft assertion marks the Playwright test as failed and lets the remaining steps run. This is useful if a journey test needs to scan several page states.
+
+For failed audits, the Playwright report's Attachments section contains `accessibility-details.txt` with every affected element and `axe-results.json` with the complete scan results. Element counts are per rule: the same element can fail more than one rule. The helper also returns the scan results.
 
 [Axe 4.11 rule catalogue](https://dequeuniversity.com/rules/axe/html/4.11) · [WCAG Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) · [Playwright soft assertions](https://playwright.dev/docs/test-assertions#soft-assertions)
