@@ -35,7 +35,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: npm test
+        # Deliberately failing teaching examples remain available locally.
+        run: npm test -- --grep-invert @expectedFail
 
       - name: Upload Playwright report
         if: always()
